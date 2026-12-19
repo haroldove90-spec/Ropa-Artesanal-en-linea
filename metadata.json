@@ -1,0 +1,6 @@
+{
+  "name": "Ropa Artesanal",
+  "description": "Tienda en línea y sistema administrativo integral para negocio de ropa tradicional yucateca (42 modelos, 4 estilos, 7 tallas).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
