@@ -185,12 +185,12 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF9F6] flex flex-col">
       {/* Unified Institutional Header */}
-      <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#E6E1D8] px-4 lg:px-6 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#E6E1D8] px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={() => setSidebarCollapsed((v) => !v)}
-            className="hidden lg:inline-flex items-center justify-center p-2 rounded-lg text-[#5C5550] hover:bg-[#F3F0EA] cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center p-2 rounded-lg text-[#5C5550] hover:bg-[#F3F0EA] cursor-pointer shrink-0"
             aria-label="Alternar menú lateral"
           >
             <Menu className="w-5 h-5" />
@@ -199,27 +199,27 @@ export default function App() {
           <img
             src={BRAND_LOGO_URL}
             alt={BRAND_NAME}
-            className="w-9 h-9 object-contain shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
             referrerPolicy="no-referrer"
           />
 
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-display text-xl sm:text-2xl font-semibold text-[#1A1817] whitespace-nowrap shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
+            <span className="font-display text-lg sm:text-2xl font-semibold text-[#1A1817] leading-tight truncate">
               {BRAND_NAME}
             </span>
-            <span className="text-[#C5BCAE]" aria-hidden="true">/</span>
-            <span className="text-xs sm:text-sm font-semibold text-[#8C1D40] truncate">
+            <span className="hidden sm:inline text-[#C5BCAE]" aria-hidden="true">/</span>
+            <span className="text-[11px] sm:text-sm font-semibold text-[#8C1D40] leading-tight truncate">
               {ROLE_LABELS[activeRole]}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {activeRole === 'cliente' && (
             <button
               type="button"
               onClick={() => setActiveModule('tienda_carrito')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-[#1A1817] hover:border-[#8C1D40] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1D8] bg-[#FAF9F6] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#1A1817] hover:border-[#8C1D40] transition-colors cursor-pointer whitespace-nowrap"
             >
               <ShoppingBag className="w-4 h-4 text-[#8C1D40]" />
               <span className="hidden sm:inline">Carrito</span>
@@ -232,7 +232,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D2C8] bg-white px-3 py-1.5 text-xs font-semibold text-[#3F3A36] hover:bg-[#F3F0EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D2C8] bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#3F3A36] hover:bg-[#F3F0EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             title="Cerrar sesión"
           >
             <LogOut className="w-3.5 h-3.5" />

@@ -312,42 +312,40 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
       {activeSubView === 'catalogo' && (
         <>
           {/* Editorial Storefront Hero */}
-          <section className="relative overflow-hidden rounded-xl border border-[#E6E1D8] bg-[#1A1817]">
-            <div className="relative h-64 sm:h-80 lg:h-[360px] w-full">
-              <img
-                src={HERO_BANNER_URL}
-                alt="Colección de ropa tradicional yucateca"
-                className="h-full w-full object-cover object-center"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/15" />
-              <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 max-w-2xl">
-                <p className="text-xs font-medium tracking-wide text-[#F0D59C]">
-                  Mérida, Yucatán · Bordado artesanal en 4 estilos y 7 tallas
-                </p>
-                <h2 className="mt-2 text-3xl sm:text-5xl font-semibold text-white leading-[1.08]">
-                  Alta costura tradicional del Mayab
-                </h2>
-                <p className="mt-2.5 text-sm text-white/85 max-w-xl leading-relaxed">
-                  Explora nuestros modelos en blusa, hipil, hipil tipo terno y terno de gala con existencia real actualizada por talla.
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#catalogo-grid"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#8C1D40] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6E1532] transition-colors whitespace-nowrap"
-                  >
-                    Explorar colección
-                    <ChevronRight className="w-4 h-4" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => onChangeSubView('seguimiento')}
-                    className="inline-flex items-center gap-2 rounded-lg bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/25 transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <Truck className="w-4 h-4" />
-                    Seguir mi pedido
-                  </button>
-                </div>
+          <section className="relative overflow-hidden rounded-xl border border-[#E6E1D8] bg-[#1A1817] min-h-[300px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-end">
+            <img
+              src={HERO_BANNER_URL}
+              alt="Colección de ropa tradicional yucateca"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
+            <div className="relative z-10 flex flex-col justify-end p-5 sm:p-10 max-w-2xl">
+              <p className="text-xs font-medium tracking-wide text-[#F0D59C]">
+                Mérida, Yucatán · Bordado artesanal en 4 estilos y 7 tallas
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-5xl font-semibold text-white leading-[1.08]">
+                Alta costura tradicional del Mayab
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-white/90 max-w-xl leading-relaxed">
+                Explora nuestros modelos en blusa, hipil, hipil tipo terno y terno de gala con existencia real actualizada por talla.
+              </p>
+              <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <a
+                  href="#catalogo-grid"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#8C1D40] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#6E1532] transition-colors whitespace-nowrap"
+                >
+                  Explorar colección
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onChangeSubView('seguimiento')}
+                  className="inline-flex items-center gap-2 rounded-lg bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-white/25 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Truck className="w-4 h-4" />
+                  Seguir mi pedido
+                </button>
               </div>
             </div>
           </section>

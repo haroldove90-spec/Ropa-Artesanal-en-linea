@@ -1,4 +1,5 @@
 import { auth } from './firebase';
+import { handleFallbackApi } from './localFallbackStore';
 import type { StaffRole } from '../shared/catalogConstants';
 
 export const SAMPLE_PURGED_STORAGE_KEY = 'ropa_artesanal_sample_purged';
@@ -78,10 +79,30 @@ export async function apiFetch<T = unknown>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(url, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error((data as { error?: string }).error || `Error HTTP ${res.status}`);
+  try {
+    const res = await fetch(url, { ...options, headers });
+    const contentType = res.headers.get('content-type') || '';
+
+    // If deployed to a static host (404 / HTML fallback instead of JSON API) or offline, use local persistent fallback store
+    if (res.status === 404 || (!contentType.includes('application/json') && res.ok)) {
+      // Genuine API 404 on folio lookup has JSON `{ error: ... }` — don't swallow valid JSON 404 from Express
+      if (contentType.includes('application/json')) {
+        const errJson = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(errJson.error || `Error HTTP ${res.status}`);
+      }
+      return await handleFallbackApi<T>(url, options);
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error((data as { error?: string }).error || `Error HTTP ${res.status}`);
+    }
+    return data as T;
+  } catch (err) {
+    // Network error / offline PWA -> use resilient local store
+    if (err instanceof TypeError) {
+      return await handleFallbackApi<T>(url, options);
+    }
+    throw err;
   }
-  return data as T;
 }
